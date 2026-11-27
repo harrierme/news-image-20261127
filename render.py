@@ -82,38 +82,71 @@ def sky(d, x, y, w, h, top, bottom):
 # Each scene draws one recognisable moment inside (x, y, w, h).
 
 def scene_summit(d, x, y, w, h):
-    sky(d, x, y, w, h, (44, 62, 110), (120, 140, 180))
-    d.rectangle([x, y + h - 26, x + w, y + h], fill=(70, 52, 36))  # table
-    d.rectangle([x, y + h - 30, x + w, y + h - 26], fill=(120, 90, 60))
-    # 24 flags for, 3 against, along the table
-    for i in range(24):
-        fx = x + 6 + i * 6
-        flag(d, fx, y + h - 46, 5, 9, [(28, 68, 128), (247, 243, 234)])
-    for i in range(3):
-        fx = x + 6 + (24 + i) * 6
-        flag(d, fx, y + h - 46, 5, 9, [(178, 34, 34), (255, 255, 255)])
-    d.text((x + 8, y + 6), "\u20ac45BN", font=font(SANS_B, 26), fill=(255, 255, 255))
-    d.text((x + 8, y + 36), "24 / 27 BACK IT", font=font(SANS_B, 13), fill=(255, 220, 120))
-    d.text((x + 8, y + 50), "3 OUTSIDE", font=font(SANS_B, 11), fill=(255, 180, 160))
+    # Negotiation room: red NO DEAL banner, 3 big flags, 3 seated leaders,
+    # long table with name plates and a big euro figure on its front.
+    sky(d, x, y, w, h, (36, 52, 96), (70, 88, 130))
+    d.rectangle([x, y, x + w, y + 20], fill=RED)
+    d.text((x + 8, y + 3), "NO DEAL", font=font(SANS_B, 13), fill=(255, 255, 255))
+    d.text((x + w - 52, y + 3), "\u20ac45BN", font=font(SANS_B, 13), fill=(255, 220, 120))
+    # 3 big flags on the wall
+    flag(d, x + 10, y + 26, 34, 20, [(28, 68, 128), (28, 68, 128)])
+    for sx in range(5):
+        d.ellipse([x + 16 + sx * 5, y + 32, x + 20 + sx * 5, y + 36], fill=(255, 220, 60))
+    flag(d, x + w // 2 - 17, y + 26, 34, 20, [(0, 90, 160), (255, 255, 255), (220, 40, 40)])
+    flag(d, x + w - 44, y + 26, 34, 20, [(220, 220, 220), (200, 30, 30)])
+    # 3 seated figures behind the table
+    for i, (fx, suit, skin) in enumerate(((x + 22, (30, 30, 40), (220, 190, 160)),
+                                          (x + w // 2 - 14, (60, 60, 70), (200, 170, 140)),
+                                          (x + w - 50, (40, 40, 55), (225, 195, 165)))):
+        d.ellipse([fx, y + 52, fx + 26, y + 78], fill=skin)  # head
+        d.rectangle([fx - 4, y + 76, fx + 30, y + h - 30], fill=suit)  # shoulders
+        d.rectangle([fx + 10, y + 76, fx + 16, y + h - 30], fill=(255, 255, 255))  # shirt
+    # long table + name plates + euro figure on the front
+    d.rectangle([x, y + h - 34, x + w, y + h - 12], fill=(110, 80, 50))
+    d.rectangle([x, y + h - 34, x + w, y + h - 30], fill=(150, 115, 70))
+    for px in (x + 16, x + w // 2 - 16, x + w - 48):
+        d.rectangle([px, y + h - 28, px + 32, y + h - 18], fill=(240, 235, 220))
+        d.line([(px + 5, y + h - 23), (px + 27, y + h - 23)], fill=(120, 120, 120), width=1)
+    d.text((x + 8, y + h - 11), "24 BACK IT \u00b7 3 OUTSIDE",
+           font=font(SANS_B, 8), fill=(255, 220, 120))
 
 
 def scene_kuwait(d, x, y, w, h):
-    sky(d, x, y, w, h, (20, 24, 48), (120, 90, 60))
-    # tanker in the strait
-    d.rectangle([x + 8, y + h - 22, x + w - 8, y + h - 8], fill=(60, 60, 70))
-    d.rectangle([x + w // 2 - 14, y + h - 40, x + w // 2 + 14, y + h - 22], fill=(150, 40, 40))
-    d.line([(x + w // 2, y + h - 40), (x + w // 2, y + h - 52)], fill=(200, 200, 200), width=2)
-    # drone + interceptor burst
-    cx, cy = x + w - 26, y + 16
-    d.ellipse([cx - 14, cy - 5, cx + 14, cy + 5], fill=(40, 40, 40))
-    d.line([(cx - 20, cy), (cx + 20, cy)], fill=(40, 40, 40), width=2)
-    for r, c in ((12, (255, 200, 60)), (8, (255, 140, 40)), (4, (255, 240, 180))):
+    # Night sky over Kuwait: winged drone, interception burst, debris falling
+    # onto a military facility, and a tanker in the strait below.
+    sky(d, x, y, w, h, (10, 12, 30), (50, 45, 80))
+    for sx, sy in ((12, 8), (30, 16), (52, 6), (90, 12), (120, 8), (150, 14)):
+        d.ellipse([x + sx, y + sy, x + sx + 2, y + sy + 2], fill=(255, 255, 255))
+    # winged drone, upper left
+    dx, dy = x + 28, y + 30
+    d.ellipse([dx - 12, dy - 4, dx + 12, dy + 4], fill=(210, 210, 220))
+    d.polygon([(dx - 30, dy - 2), (dx - 12, dy - 4), (dx - 12, dy + 2)], fill=(160, 160, 175))
+    d.polygon([(dx + 12, dy - 4), (dx + 30, dy - 2), (dx + 12, dy + 2)], fill=(160, 160, 175))
+    d.line([(dx - 6, dy + 4), (dx - 6, dy + 12)], fill=(160, 160, 175), width=2)
+    # interception burst, centre
+    cx, cy = x + w // 2 + 18, y + 34
+    for r, c in ((18, (255, 200, 60)), (12, (255, 140, 40)), (6, (255, 240, 180))):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c)
-    # falling debris
-    for dx, dy, s in ((30, 46, 4), (44, 60, 3), (60, 52, 3), (24, 66, 2)):
-        d.ellipse([x + dx, y + dy, x + dx + s, y + dy + s], fill=(255, 120, 40))
-    d.text((x + 8, y + 6), "KUWAIT", font=font(SANS_B, 15), fill=(255, 255, 255))
-    d.text((x + 8, y + 26), "DRONE INTERCEPTED", font=font(SANS_B, 10), fill=(255, 220, 120))
+    for ang in range(0, 360, 45):
+        import math
+        ex = cx + int(24 * math.cos(math.radians(ang)))
+        ey = cy + int(24 * math.sin(math.radians(ang)))
+        d.line([(cx, cy), (ex, ey)], fill=(255, 200, 60), width=2)
+    # falling debris with trails, onto the facility
+    for ddx, ddy in ((x + 62, y + 58), (x + 74, y + 66), (x + 52, y + 70), (x + 84, y + 56)):
+        d.line([(ddx + 8, ddy - 10), (ddx, ddy)], fill=(255, 160, 60), width=2)
+        d.ellipse([ddx - 2, ddy - 2, ddx + 2, ddy + 2], fill=(255, 120, 40))
+    # military facility: low building + watchtower + antenna
+    d.rectangle([x + 8, y + h - 34, x + 78, y + h - 14], fill=(90, 85, 75))
+    d.rectangle([x + 14, y + h - 44, x + 30, y + h - 34], fill=(110, 105, 95))
+    d.line([(x + 60, y + h - 34), (x + 60, y + h - 52)], fill=(70, 70, 70), width=3)
+    d.ellipse([x + 57, y + h - 56, x + 63, y + h - 50], fill=(255, 80, 60))
+    # strait + tanker, bottom right
+    d.rectangle([x + 84, y + h - 16, x + w, y + h], fill=(25, 60, 100))
+    d.rectangle([x + 92, y + h - 26, x + w - 6, y + h - 16], fill=(60, 60, 70))
+    d.rectangle([x + 104, y + h - 38, x + 122, y + h - 26], fill=(150, 40, 40))
+    d.rectangle([x + 126, y + h - 36, x + 142, y + h - 26], fill=(50, 120, 80))
+    d.text((x + 8, y + 6), "KUWAIT", font=font(SANS_B, 12), fill=(255, 255, 255))
 
 
 def scene_cloud(d, x, y, w, h):
@@ -140,6 +173,7 @@ def scene_cloud(d, x, y, w, h):
 def scene_nzseats(d, x, y, w, h):
     sky(d, x, y, w, h, (150, 190, 220), (220, 230, 235))
     # parliament beehive-ish building, lowered so the seat chart clears it
+    d.rectangle([x, y + h - 8, x + w, y + h], fill=(110, 135, 85))  # ground
     d.rectangle([x + 10, y + h - 38, x + w - 10, y + h - 8], fill=(200, 195, 180), outline=INK)
     d.polygon([(x + w // 2 - 30, y + h - 38), (x + w // 2 + 30, y + h - 38),
                (x + w // 2 + 18, y + h - 58), (x + w // 2 - 18, y + h - 58)], fill=(150, 40, 40))
@@ -318,18 +352,74 @@ def lonlat_to_xy(lon, lat, x, y, w, h):
     return px, py
 
 
+import math
+
+
+def _relax(points, x0, y0, w, h, min_d=18, iters=400, max_move=70):
+    """Spread map pins apart so every pair is >= min_d px apart.
+
+    Deterministic repulsion: pins start at their true lon/lat spot and are
+    pushed apart only as far as needed (<= max_move px), so each pin stays
+    near its real place and a leader line joins it back. Runs before any
+    drawing, so the result is the same on every render.
+    """
+    pos = dict(points)
+    orig = dict(points)
+    m = 10  # keep pins inside the map frame
+    for _ in range(iters):
+        moved = False
+        ns = sorted(pos)
+        for i in range(len(ns)):
+            for j in range(i + 1, len(ns)):
+                a, b = ns[i], ns[j]
+                ax, ay = pos[a]
+                bx, by = pos[b]
+                dx, dy = bx - ax, by - ay
+                dd = math.hypot(dx, dy)
+                if dd <= 0.01:
+                    pos[b] = (bx + 1.0, by)
+                    moved = True
+                    continue
+                if dd < min_d:
+                    push = (min_d - dd) / 2.0
+                    ux, uy = dx / dd, dy / dd
+                    ax, ay = ax - ux * push, ay - uy * push
+                    bx, by = bx + ux * push, by + uy * push
+                    for key, nx, ny in ((a, ax, ay), (b, bx, by)):
+                        ox, oy = orig[key]
+                        nx = max(x0 + m, min(x0 + w - m, nx))
+                        ny = max(y0 + m, min(y0 + h - m, ny))
+                        vx, vy = nx - ox, ny - oy
+                        vd = math.hypot(vx, vy)
+                        if vd > max_move:
+                            nx = ox + vx / vd * max_move
+                            ny = oy + vy / vd * max_move
+                        pos[key] = (nx, ny)
+                    moved = True
+        if not moved:
+            break
+    return pos
+
+
 def draw_map(d, x, y, w, h):
     box(d, x, y, w, h, fill=(205, 225, 235), outline=RULE)
     for poly in CONTINENTS:
         pts = [lonlat_to_xy(lon, lat, x, y, w, h) for lon, lat in poly]
         d.polygon(pts, fill=(168, 190, 150), outline=(110, 130, 110))
+    true_xy = {n: lonlat_to_xy(lon, lat, x, y, w, h) for n, lon, lat in stories.PINS}
+    final = _relax(true_xy, x, y, w, h)
     for n, lon, lat in stories.PINS:
-        px, py = lonlat_to_xy(lon, lat, x, y, w, h)
-        r = 5
+        px, py = true_xy[n]
+        qx, qy = final[n]
+        if math.hypot(qx - px, qy - py) > 2:
+            d.line([(px, py), (qx, qy)], fill=(120, 120, 120), width=1)
+    for n, lon, lat in stories.PINS:
+        px, py = final[n]
+        r = 8
         d.ellipse([px - r, py - r, px + r, py + r], fill=RED, outline=(255, 255, 255), width=1)
         t = str(n)
-        tw = d.textlength(t, font=font(SANS_B, 6))
-        d.text((px - tw / 2, py - 3), t, font=font(SANS_B, 6), fill=(255, 255, 255))
+        tw = d.textlength(t, font=font(SANS_B, 8))
+        d.text((px - tw / 2, py - 4), t, font=font(SANS_B, 8), fill=(255, 255, 255))
 
 
 # ---------------------------------------------------------------- page build
@@ -404,9 +494,11 @@ def build():
     my, mh = 536, 120
     mw = 560
     d.text((M, my), "WHERE IT HAPPENED", font=font(SANS_B, 12), fill=INK)
-    d.text((M, my + 14), "Pins 1\u201340 match the story numbers.",
+    d.text((M, my + 13), "Pins 1\u201336, 38\u201340 match story numbers. 37 is global \u2014 see brief 37.",
            font=font(SANS, 9), fill=GREY)
-    draw_map(d, M, my + 28, mw, mh - 28)
+    d.text((M, my + 23), "HOW TO READ: 1\u20134 leads \u00b7 5\u201314 cards \u00b7 15\u201340 briefs \u00b7 pins = story nos.",
+           font=font(SANS_B, 8), fill=RED)
+    draw_map(d, M, my + 34, mw, mh - 34)
     ux = M + mw + 12
     uw = W - M - ux
     d.text((ux, my), "THE DAY IN UTC", font=font(SANS_B, 12), fill=INK)
@@ -444,26 +536,25 @@ def build():
         bx = M + col * (bw + 16)
         yy = by + 20 + row * row_h
         d.text((bx, yy), "%d." % n, font=font(SANS_B, 10), fill=RED)
-        line = txt
-        # shorten by dropping trailing words only if it still overflows
-        while d.textlength(line, font=bf) > bw - 24 and " " in line:
-            line = line.rsplit(" ", 1)[0]
-        d.text((bx + 22, yy), line, font=bf, fill=INK)
+        # FAIL LOUDLY: a brief that does not fit one line must be shortened
+        # by hand in stories.py, never silently trimmed here.
+        assert d.textlength(txt, font=bf) <= bw - 24, \
+            "brief %d too long (%d px > %d px): %r" % (n, d.textlength(txt, font=bf), bw - 24, txt)
+        d.text((bx + 22, yy), txt, font=bf, fill=INK)
 
     # ---- date check
     dy = 922
     d.text((M, dy), "DATE CHECK \u2014 LEFT OUT ON PURPOSE (NOT 27 NOVEMBER)",
            font=font(SANS_B, 11), fill=RED)
     box(d, M, dy + 16, W - 2 * M, 62, fill=(255, 255, 255), outline=RULE)
-    left_w = 600
     d.text((M + 6, dy + 20), "NOT THIS DAY:", font=font(SANS_B, 9), fill=INK)
     for i, (what, when) in enumerate(stories.DATE_CHECK_OUT):
         col = i // 4
         row = i % 4
-        bx = M + 6 + col * 300
+        bx = M + 6 + col * 216
         d.text((bx, dy + 32 + row * 9),
                "\u2022 %s \u2014 %s" % (what, when), font=font(SANS, 8), fill=(40, 40, 40))
-    nx = M + 6 + left_w
+    nx = M + 6 + 660
     d.text((nx, dy + 20), "NOT YET:", font=font(SANS_B, 9), fill=INK)
     for i, item in enumerate(stories.DATE_CHECK_NOT_YET):
         d.text((nx, dy + 32 + i * 9),
@@ -509,22 +600,37 @@ def mini_drones(d, x, y, w, h):
 
 
 def mini_interview(d, x, y, w, h):
+    # Interview scene: person at a desk, BBC microphone, red BBC backdrop box.
     d.rectangle([x, y, x + w, y + h], fill=(30, 40, 70))
-    d.ellipse([x + 10, y + 8, x + 34, y + 32], fill=(220, 190, 160))
-    d.rectangle([x + 14, y + 30, x + 30, y + h], fill=(60, 75, 110))
-    d.ellipse([x + 44, y + 6, x + 62, y + 24], fill=(20, 20, 20), outline=(180, 180, 180))
-    d.text((x + 70, y + 4), "BBC", font=font(SANS_B, 12), fill=(255, 255, 255))
-    d.text((x + 70, y + 20), "\u201cTOO FOCUSED\u201d", font=font(SANS_B, 9), fill=(255, 220, 120))
+    d.rectangle([x + 140, y + 4, x + 180, y + 20], fill=(178, 34, 34))
+    d.text((x + 146, y + 7), "BBC", font=font(SANS_B, 11), fill=(255, 255, 255))
+    d.ellipse([x + 14, y + 6, x + 38, y + 30], fill=(220, 190, 160))  # head
+    d.rectangle([x + 8, y + 28, x + 44, y + h], fill=(60, 75, 110))  # shoulders
+    d.rectangle([x + 52, y + 26, x + w, y + h], fill=(110, 80, 50))  # desk
+    d.line([(x + 64, y + 26), (x + 64, y + 8)], fill=(40, 40, 40), width=2)  # mic stand
+    d.ellipse([x + 56, y + 2, x + 72, y + 16], fill=(20, 20, 20), outline=(180, 180, 180))
+    d.text((x + 78, y + 4), "\u201cTOO", font=font(SANS_B, 10), fill=(255, 255, 255))
+    d.text((x + 78, y + 16), "FOCUSED\u201d", font=font(SANS_B, 10), fill=(255, 220, 120))
 
 
 def mini_phone(d, x, y, w, h):
+    # Phone posting to Truth Social, arrow to the NATO headquarters building.
     d.rectangle([x, y, x + w, y + h], fill=(235, 230, 220))
-    flag(d, x + 8, y + 8, 24, 14, [(28, 68, 128), (255, 255, 255)])
-    d.text((x + 8, y + 24), "NATO", font=font(SANS_B, 9), fill=INK)
-    d.rounded_rectangle([x + w - 62, y + 3, x + w - 8, y + h - 3],
-                        radius=6, fill=(20, 20, 24))
-    d.text((x + w - 56, y + 8), "STOP", font=font(SANS_B, 10), fill=(255, 200, 60))
-    d.text((x + w - 56, y + 22), "ATTACKS", font=font(SANS_B, 8), fill=(255, 255, 255))
+    d.rounded_rectangle([x + 6, y + 3, x + 52, y + h - 3], radius=6, fill=(20, 20, 24))
+    d.rectangle([x + 10, y + 7, x + 48, y + 20], fill=(40, 90, 200))
+    d.text((x + 14, y + 9), "TRUTH", font=font(SANS_B, 8), fill=(255, 255, 255))
+    d.line([(x + 12, y + 25), (x + 46, y + 25)], fill=(255, 255, 255), width=1)
+    d.line([(x + 12, y + 29), (x + 40, y + 29)], fill=(180, 180, 180), width=1)
+    d.line([(x + 12, y + 33), (x + 44, y + 33)], fill=(180, 180, 180), width=1)
+    # arrow phone -> NATO HQ
+    d.line([(x + 54, y + 18), (x + 78, y + 18)], fill=RED, width=3)
+    d.polygon([(x + 78, y + 12), (x + 88, y + 18), (x + 78, y + 24)], fill=RED)
+    # NATO HQ: blue slab + compass-star emblem
+    d.rectangle([x + 92, y + 8, x + w - 8, y + h - 4], fill=(28, 68, 128))
+    d.ellipse([x + w - 52, y + 10, x + w - 22, y + h - 8], outline=(255, 255, 255), width=2)
+    d.polygon([(x + w - 37, y + 12), (x + w - 33, y + 20), (x + w - 37, y + 28),
+               (x + w - 41, y + 20)], fill=(255, 255, 255))
+    d.line([(x + w - 50, y + 20), (x + w - 24, y + 20)], fill=(255, 255, 255), width=2)
 
 
 def mini_hunger(d, x, y, w, h):
@@ -540,41 +646,63 @@ def mini_hunger(d, x, y, w, h):
 
 def mini_stocks(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(18, 40, 26))
-    pts = [(x + 6, y + 30), (x + 40, y + 26), (x + 74, y + 22),
+    d.text((x + 8, y + 2), "+2.3% NASDAQ", font=font(SANS_B, 12), fill=(0, 220, 120))
+    pts = [(x + 6, y + 26), (x + 40, y + 22), (x + 74, y + 18),
            (x + 108, y + 14), (x + 142, y + 10), (x + w - 6, y + 6)]
     d.line(pts, fill=(0, 220, 120), width=3)
-    d.text((x + 8, y + 2), "+2.3% NASDAQ", font=font(SANS_B, 12), fill=(0, 220, 120))
-    d.text((x + 8, y + 26), "BLACK FRIDAY REBOUND", font=font(SANS_B, 7), fill=(200, 230, 200))
+    d.text((x + 8, y + 29), "BLACK FRIDAY REBOUND", font=font(SANS_B, 7), fill=(200, 230, 200))
 
 
 def mini_outflow(d, x, y, w, h):
+    # Falling red bars + gold coins rolling out of the frame.
     d.rectangle([x, y, x + w, y + h], fill=(60, 20, 20))
     d.text((x + 8, y + 2), "\u2212$30.57bn", font=font(SANS_B, 12), fill=(255, 255, 255))
-    d.polygon([(x + 8, y + 18), (x + 8, y + 26), (x + w - 40, y + 26),
-               (x + w - 40, y + 18), (x + w - 8, y + 30), (x + w - 40, y + 34),
-               (x + w - 40, y + 32), (x + 8, y + 32)], fill=(255, 80, 60))
-    d.text((x + 8, y + 30), "", font=font(SANS_B, 7), fill=(255, 255, 255))
+    bars = [20, 16, 12, 9, 6]
+    for i, bh in enumerate(bars):
+        bx = x + 10 + i * 20
+        d.rectangle([bx, y + 37 - bh, bx + 14, y + 37], fill=(255, 80, 60))
+    for cx, cy in ((x + 130, y + 22), (x + 148, y + 28), (x + 166, y + 18)):
+        d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], fill=(220, 170, 40), outline=(140, 100, 0))
+        d.text((cx - 3, cy - 5), "$", font=font(SANS_B, 9), fill=(90, 60, 0))
+    d.line([(x + 118, y + 30), (x + 178, y + 34)], fill=(255, 200, 60), width=1)
 
 
 def mini_sap(d, x, y, w, h):
+    # Office block, big cut figure, one employee walking out the door.
     d.rectangle([x, y, x + w, y + h], fill=(200, 210, 225))
-    d.rectangle([x + 8, y + 8, x + 70, y + h - 2], fill=(30, 90, 160))
-    for r in range(2):
-        for c in range(3):
-            d.rectangle([x + 14 + c * 18, y + 12 + r * 10, x + 26 + c * 18, y + 19 + r * 10],
+    d.rectangle([x + 8, y + 6, x + 96, y + h - 2], fill=(30, 90, 160))
+    for r in range(3):
+        for c in range(4):
+            d.rectangle([x + 14 + c * 20, y + 10 + r * 8, x + 28 + c * 20, y + 16 + r * 8],
                         fill=(180, 220, 255))
-    d.text((x + 78, y + 4), "SAP", font=font(SANS_B, 14), fill=INK)
-    d.text((x + 78, y + 22), "\u221210,000 JOBS", font=font(SANS_B, 10), fill=RED)
+    d.rectangle([x + 42, y + h - 12, x + 58, y + h - 2], fill=(60, 45, 30))  # door
+    d.text((x + 100, y + 2), "\u221210,000", font=font(SANS_B, 15), fill=RED)
+    d.text((x + 100, y + 20), "JOBS CUT", font=font(SANS_B, 9), fill=INK)
+    # figure walking out, right, with a box
+    fx, fy = x + 168, y + 6
+    d.ellipse([fx, fy, fx + 10, fy + 10], fill=(220, 190, 160))
+    d.rectangle([fx + 1, fy + 10, fx + 9, fy + 22], fill=(70, 70, 80))
+    d.line([(fx + 2, fy + 22), (fx, fy + 32)], fill=(40, 40, 40), width=2)
+    d.line([(fx + 8, fy + 22), (fx + 10, fy + 32)], fill=(40, 40, 40), width=2)
+    d.rectangle([fx + 12, fy + 12, fx + 22, fy + 20], fill=(150, 110, 60))
 
 
 def mini_trade(d, x, y, w, h):
+    # Asia-Pacific map with 3 accession flags + a signed document.
     d.rectangle([x, y, x + w, y + h], fill=(140, 190, 225))
-    d.rectangle([x, y + 26, x + w, y + h], fill=(30, 80, 130))
-    d.rectangle([x + 10, y + 16, x + w - 10, y + 26], fill=(90, 90, 100))
-    d.rectangle([x + 24, y + 8, x + 44, y + 16], fill=(160, 60, 50))
-    d.rectangle([x + 48, y + 8, x + 68, y + 16], fill=(50, 120, 80))
-    d.text((x + 76, y + 2), "CPTPP +3", font=font(SANS_B, 12), fill=INK)
-    d.text((x + 76, y + 18), "UAE \u00b7 IDN \u00b7 PHL", font=font(SANS_B, 8), fill=(255, 255, 255))
+    d.polygon([(x + 8, y + 8), (x + 30, y + 4), (x + 52, y + 10), (x + 58, y + 22),
+               (x + 40, y + 30), (x + 18, y + 28), (x + 6, y + 18)],
+              fill=(120, 170, 110))  # SE Asia landmass
+    d.ellipse([x + 62, y + 22, x + 88, y + 34], fill=(120, 170, 110))  # Australia
+    d.ellipse([x + 40, y + 30, x + 46, y + 36], fill=(120, 170, 110))
+    flag(d, x + 96, y + 4, 26, 14, [(200, 30, 30), (0, 120, 60), (255, 255, 255), (0, 0, 0)])
+    flag(d, x + 126, y + 4, 26, 14, [(220, 30, 30), (255, 255, 255)])
+    flag(d, x + 156, y + 4, 26, 14, [(0, 60, 160), (220, 30, 30)])
+    # signed accession document
+    d.rectangle([x + 100, y + 22, x + w - 8, y + h - 3], fill=(255, 255, 255), outline=INK)
+    d.line([(x + 106, y + 27), (x + w - 14, y + 27)], fill=(120, 120, 120), width=1)
+    d.line([(x + 106, y + 31), (x + w - 14, y + 31)], fill=(120, 120, 120), width=1)
+    d.text((x + 106, y + 32), "\u2713 CPTPP +3", font=font(SANS_B, 8), fill=(0, 120, 60))
 
 
 def mini_storm(d, x, y, w, h):

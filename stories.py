@@ -46,7 +46,7 @@ CARDS = [
     {
         "n": 5, "tag": "EUROPE \u00b7 WAR", "label": "REPORTED",
         "source": "Kyiv Post", "scene": "drones",
-        "head": "RUSSIA FIRES 155 DRONES; 110 DOWNED",
+        "head": "RUSSIA FIRES 155 DRONES",
         "body": "155 drones incl. 83 jet Shaheds; 110 downed, 27 sites hit, 1 killed. NATO jets scrambled.",
     },
     {
@@ -108,7 +108,7 @@ CARDS = [
 
 # One line each, hand-shortened to fit a single line at 10px.
 BRIEFS = [
-    (15, "Spain ends campaign; vote Sun 29 Nov. Sanchez vs Feijoo; housing, migration, economy lead."),
+    (15, "Spain ends campaign; vote Sun 29 Nov. Sanchez vs Feijoo; housing, migration, economy."),
     (16, "UK net migration lowest since 1997, down over 90% from peak, now in tens of thousands."),
     (17, "UK Work and Pensions \u201ccyber incident\u201d: nearly all online systems down \u2014 pensions, UC, PIP."),
     (18, "AFP news agency hit by cyberattack; its content platform taken offline."),
@@ -158,12 +158,16 @@ NUMBERS = [
 DATE_CHECK_OUT = [
     ("COP31 closed without a deal", "22 Nov"),
     ("Israeli strikes kill 10 in Gaza", "Thu 26 Nov"),
-    ("Houthi strike, Aramco Jazan refinery", "Thu 26 Nov"),
+    ("Houthi strike, Aramco Jazan", "Thu 26 Nov"),
     ("Cairo fuel-tanker fire kills 31", "Wed 25 Nov"),
     ("DRC Ebola passes 12,000 cases", "Thu 26 Nov"),
-    ("SpaceX approval, 1m data satellites", "Thu 26 Nov"),
-    ("EU unveils \u20ac45bn Ukraine loan plan", "18 Nov"),
+    ("SpaceX: 1m data satellites OK", "Thu 26 Nov"),
+    ("EU unveils \u20ac45bn loan plan", "18 Nov"),
     ("ICJ genocide ruling on Myanmar", "19 Nov"),
+    ("Indonesia daycare verdict, 9 yrs", "Thu 26 Nov"),
+    ("Marseille\u2013Levski clashes", "Thu 26 Nov"),
+    ("IISS: Russian sabotage +16%", "26 Nov"),
+    ("Anthropic IPO +17% / GTA VI", "19 Nov"),
 ]
 
 DATE_CHECK_NOT_YET = [
@@ -184,7 +188,7 @@ PINS = [
     (25, 126.9, 37.5), (26, 77.2, 28.6), (27, 100.0, 19.5), (28, 96.0, 19.7),
     (29, 100.5, 13.75), (30, 67.0, 24.9), (31, 90.4, 23.8), (32, 101.7, 3.1),
     (33, 106.8, -6.2), (34, 29.2, -0.1), (35, -15.6, 11.9), (36, 36.8, -1.3),
-    (37, -30.0, 5.0), (38, 149.1, -35.3), (39, -66.9, 10.5), (40, -47.9, -15.8),
+(38, 149.1, -35.3), (39, -66.9, 10.5), (40, -47.9, -15.8),
 ]
 
 REGION_COUNTS = "EUROPE 13 \u00b7 ASIA 10 \u00b7 NORTH AMERICA 5 \u00b7 OCEANIA 3 \u00b7 AFRICA 3 \u00b7 MIDDLE EAST 2 \u00b7 AMERICAS 2 \u00b7 GLOBAL 2"
